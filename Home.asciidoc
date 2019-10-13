@@ -1,0 +1,406 @@
+
+
+
+DisasterKasa Support Documentation
+V1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Date
+Version
+Contributors
+13/10/2019
+1.0
+Nikhil Paliath
+Zekun Fang
+Antony Papadimitriou
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Table of Contents
+DisasterKasa Overview	4
+Fundamentals of Proposed System	4
+Detailed Information About Security and Privacy	4
+Day to Day Procedures	5
+Immediate Action	5
+Daily Action	5
+Weekly Action	5
+Monthly Action	5
+Training Information	5
+Cloud Servers	6
+Data Processing and Management	6
+Data Sources	6
+Data Processing	7
+Bushfire Prediction Model	7
+Specifications	7
+Relevant Database Tables	7
+Relevant GitHub Repositories	7
+Generating Predictions	8
+Code Overview	8
+Flood Prediction Model	8
+Specifications	8
+Relevant Database Tables	8
+Relevant GitHub Repositories	8
+Generating Predictions	8
+Code Overview	9
+Bushfire Alerts	9
+Specifications	9
+Relevant Database Tables	9
+Relevant GitHub Repositories	9
+Generating Alerts	9
+Code Overview	10
+
+
+
+Flood Alerts	10
+Specifications	10
+Relevant Database Tables	10
+Relevant GitHub Repositories	10
+Generating Alerts	10
+Code Overview	10
+API Endpoints	11
+Specifications	11
+Relevant GitHub Repositories	11
+API Framework	11
+Endpoints	11
+Testing Information	12
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DisasterKasa Overview
+DisasterKasa is real-time prediction application which provides a daily risk rate for potential Bushfires and Floods in Victoria. It prepares the users to mitigate the risks of a natural disaster occurring in their area. This is provided through an android application which queries the databases in the system’s backend through API calls which provides information on the predictions of these disasters, current disasters in Victoria and historic occurrences of these disasters. This space contains documentation for DisasterKasa Lifecycle Management.
+Fundamentals of Proposed System
+DisasterKasa is an Android Application which queries prediction models for bushfires and floods hosted in Azure cloud servers . This application is the first of its kind to provide a categorical risk rating based on predictions for bushfires and floods in Victoria. The API requests contains quantitative information on the factors that cause these disasters based on postcodes of Victoria. It also queries for real-time bushfires and floods occurring in Victoria through API calls which is integrated with Pusher to provide real time alerts seamlessly. Other Features involve:
+Action list for users to mitigate possible bushfires and floods based on risk level.
+Potential causes leading to bushfires and floods.
+Customised watchlist to monitor potential threats to specific areas.
+Interactive TO-DO list for engaging user awareness to mitigate disasters.
+
+Resources:
+Product on PlayStore 
+Product Video
+How to use DisasterKasa
+ 
+Detailed Information About Security and Privacy
+As the accurate of the disaster prediction is not 100%, a disclaimer is required for user before they start to use the app.The user’s location is asked for permission.And there would be a notification function in the application.User may not be willing to be interrupted.
+Day to Day Procedures
+Immediate Action
+Ensure that you have been given administrator access to both the Azure and Amazon Web Services platforms, please contact ajpap3@student.monash.edu if this has not occurred. This is CRITICAL.
+Daily Action
+Check that Azure server is running correctly.
+Check that AWS server is running correctly.
+Check that prediction models are updating as expected (every 6 hours).
+Check that alert feeds are updating as expected (every 10 minutes).
+Check that the restful calls in the mobile application are working.
+Weekly Action
+Ensure that Azure weekly backup (pre-configured) is running correctly.
+Ensure that AWS weekly backup (pre-configured) is running correctly.
+Ensure that Google play have the newest version of the application.
+Monthly Action
+Ensure that Azure invoices are paid (if required)
+Ensure that AWS invoices are paid (if required)
+Ensure 
+Review Google Play comments and make modifications accordingly.
+Training Information
+To work with the system, there are a number of skills that are required by the pool of administrators and technicians. If any of the following skills are not present in the development team then additional training will be required.
+
+List of required skills:
+Knowledge of SQL and relational database management, the database is built on the MySQL platform.
+Knowledge of Python, the codebase for the prediction models, alert feeds and API endpoints are written in Python.
+Knowledge of machine learning and predictive modelling, the predictive models require knowledge of these skills in order to make alterations/improvements (if desired)
+Knowledge of Amazon Web Services, the database is housed within a RDS instance on AWS
+Knowledge of Microsoft Azure, the predictive models and alert feeds are housed within Function Apps on Azure
+Cloud Servers
+The application requires the use of both Microsoft Azure and Amazon Web Services cloud platforms. As a result, you will need to send a list of developers/administrators who need to be added to these cloud platforms to ajpap3@student.monash.edu. You must include the developer’s name and email address. Each developer will then receive an email allowing them to confirm their access to both cloud platforms. 
+Data Processing and Management
+Data Sources
+
+Name
+Physical Access
+Frequency of Source Updates
+Frequency of Iteration System Updates
+Granularity
+Copyright
+OpenWeather API
+https://openweathermap.org/api
+
+
+
+XML
+Daily (9am)
+3 months
+Temperature (Celsius)
+
+All products and services are provided under terms of Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0). 
+
+Data and database are open and licensed by Open Data Commons Open Database License (ODbL).
+
+
+Bushfire Data
+https://sentinel.ga.gov.au/#/
+XML
+Quarterly (for model training)
+3 months
+Date
+Latitude (coordinate)
+Longitude (coordinate)
+Temperature of fire (Kelvins)
+
+All material on this website is licensed under the Creative Commons Attribution 4.0 International Licence.
+
+
+Bushfire Incident Alerts
+http://www.bom.gov.au/rss/
+XML
+Every 10 minutes
+3 months
+Location
+Category
+
+Available to use but attribution must be made to the Bureau Of Meteorology
+Flood Incident Alerts
+http://www.bom.gov.au/rss/
+XML
+Every 10 minutes
+3 months
+Location
+Category
+
+Available to use but attribution must be made to the Bureau Of Meteorology
+Data Processing
+All of the above data sources are imported and processed automatically, there is no manual intervention required from the user. The table below summarises the processes that import and parse the data.
+
+Data Source
+Process
+Weather Data
+getbushfirepredictions (Azure Function App)
+
+getfloodpredictions (Azure Function App)
+Bushfire Data
+getbushfiredata (Azure Function App)
+Bushfire Alerts
+getbushfirealerts (Azure Function App)
+Flood Alerts
+getfloodalerts (Azure Function App)
+
+
+Bushfire Prediction Model
+Specifications
+Relevant Database Tables
+“predictions”
+Relevant GitHub Repositories
+Bushfire-Prediction-Model
+Generating Predictions
+Currently the predictions are generated every six hours and written to a database table (“predictions”). The code is housed in the GitHub repository “disastermate-prediction-model” and runs on the Azure Functions framework.
+
+The user does not have to manually trigger any code to generate the bushfire predictions. The code is triggered every six hours on the Azure Functions platform, it is serverless and thus runs without the need to maintain a virtual machine. The user will receive alerts in the DisasterKasa Slack channel if the code has failed to run for whatever reason. 
+
+As the predictions run on a serverless platform, the user is not required to install or maintain any of the code locally. The predictions will continue to generate so long as the Azure subscription is maintained. 
+Code Overview
+Below is a brief summary of the procedures the code undertakes to generate the predictions:
+Loads list of Australian postcodes from a CSV file
+For each postcode in the list, the code retrieves the weather data relevant to each location from the DarkSky Weather API service
+The model file is loaded
+Using the weather and location data, the model generates risk predictions for each location in the postcode list
+These predictions are then written to the “predictions” table in the database
+
+Flood Prediction Model
+Specifications
+Relevant Database Tables
+“flood_predictions”
+Relevant GitHub Repositories
+Flood-Prediction-Model
+Generating Predictions
+Currently the predictions are generated every six hours and written to a database table (“flood_predictions”). The code is housed in the GitHub repository “Flood-Prediction-Model” and runs on the Azure Functions framework.
+
+The user does not have to manually trigger any code to generate the bushfire predictions. The code is triggered every six hours on the Azure Functions platform, it is serverless and thus runs without the need to maintain a virtual machine. The user will receive alerts in the DisasterKasa Slack channel if the code has failed to run for whatever reason. 
+
+As the predictions run on a serverless platform, the user is not required to install or maintain any of the code locally. The predictions will continue to generate so long as the Azure subscription is maintained. 
+Code Overview
+Below is a brief summary of the procedures the code undertakes to generate the predictions:
+Loads list of Australian postcodes from a CSV file
+For each postcode in the list, the code retrieves the weather data relevant to each location from the DarkSky Weather API service
+The model file is loaded
+Using the weather and location data, the model generates risk predictions for each location in the postcode list
+These predictions are then written to the “flood_predictions” table in the database
+Bushfire Alerts
+Specifications
+Relevant Database Tables
+“bushfire_alert_feed”
+Relevant GitHub Repositories
+Bushfire-Alert-Feed
+Generating Alerts
+Currently there is a check for new bushfire alerts every ten minutes and these alerts are written to the “bushfire_alert_feed” table in the database. The code is housed in the GitHub repository “Bushfire-Alert-Feed” and runs on the Azure Functions framework. 
+
+The user does not have to manually trigger any code to generate the bushfire alerts. The code is triggered every ten minutes on the Azure Functions platform, it is serverless and thus runs without the need to maintain a virtual machine. The user will receive alerts in the DisasterKasa Slack channel if the code has failed to run for whatever reason. 
+
+As the predictions run on a serverless platform, the user is not required to install or maintain any of the code locally. The alerts will continue to be retrieved so long as the Azure subscription is maintained. 
+Code Overview
+Below is a brief summary of the procedures the code undertakes to generate the alerts:
+Access and parse the Bureau of Meteorology RSS alert feed
+Filter the alerts to isolate bushfires only
+Import existing bushfire alert data from the database
+Check if there are any alerts that are not already in the existing database table (new alerts), if there are, send these as push notifications to the front end application
+Save the new alerts to the database table
+Flood Alerts
+Specifications
+Relevant Database Tables
+“flood_alert_feed”
+Relevant GitHub Repositories
+Flood-Alert-Feed
+Generating Alerts
+Currently there is a check for new flood alerts every ten minutes and these alerts are written to the “flood_alert_feed” table in the database. The code is housed in the GitHub repository “Flood-Alert-Feed” and runs on the Azure Functions framework. 
+
+The user does not have to manually trigger any code to generate the flood alerts. The code is triggered every ten minutes on the Azure Functions platform, it is serverless and thus runs without the need to maintain a virtual machine. The user will receive alerts in the DisasterKasa Slack channel if the code has failed to run for whatever reason. 
+
+As the predictions run on a serverless platform, the user is not required to install or maintain any of the code locally. The alerts will continue to be retrieved so long as the Azure subscription is maintained. 
+Code Overview
+Below is a brief summary of the procedures the code undertakes to generate the alerts:
+Access and parse the Bureau of Meteorology RSS alert feed
+Filter the alerts to isolate floods only
+Import existing flood alert data from the database
+Check if there are any alerts that are not already in the existing database table (new alerts), if there are, send these as push notifications to the front end application
+Save the new alerts to the database table
+API Endpoints
+Specifications
+Relevant GitHub Repositories
+DisasterKasa-API
+API Framework
+The API endpoints are a Python implementation of the Flask framework. The framework operates by performing queries on a given database table, the retrieved data is then converted into a JSON format and posted to an endpoint which can be accessed via a URL. The API application is housed on Azure as a web service application and reads from the “DisasterKapa-API” GitHub repository, it will continue to run so long as the Azure subscription is maintained.
+Endpoints
+Endpoint Name
+Parameters
+URL
+Database Table
+Fields
+Bushfire Predictions
+Postcode
+https://disastermateapi.azurewebsites.net/predictions.json
+predictions
+bushfireProb
+airTemperature
+airPressure
+humidity
+windSpeed
+postcode
+bushfireRiskRating
+bushfireSeverityRating
+lastUpdated
+Historical Bushfires
+None
+https://disastermateapi.azurewebsites.net/historicalbushfires.geojson
+historical_bushfires
+coordinates
+date
+temperature
+power
+month
+Bushfire Alerts
+None
+https://disastermateapi.azurewebsites.net/bushfirealertfeed.json
+bushfire_alert_feed
+status
+category1
+category2
+lastUpdated
+description
+longitude
+alertUpdated
+location
+latitude
+newAlert
+Flood Alerts
+None
+https://disastermateapi.azurewebsites.net/floodalertfeed.json
+flood_alert_feed
+status
+category1
+category2
+lastUpdated
+description
+longitude
+alertUpdated
+location
+latitude
+newAlert
+Flood Predictions
+Postcode
+https://disastermateapi.azurewebsites.net/floodpredictions.json?postcode=3125
+flood_predictions
+rainfall
+airTemperature
+floodRiskRating
+airPressure
+lastUpdated
+Humidity
+windSpeed
+Postcode
+floodSeverityRating
+
+Testing Information
+This product has been tested on android phones of various sizes and processing capabilities.
+The device requires a minimum space of 34mb. 
+Upto 4 phones have been tested to query the API calls simultaneously.
+The API calls for the homepage takes a maximum loading time of 10 seconds.
+All UI elements except the hamburger button works without issues. The hamburger button fails to work after navigating a few times from one activity to the next.
+Real time notifications arrive at the client device with a maximum delay of 10 minutes based on how the serverless functions are set up in the backend. This is expected.
+Based on the mobile device, the application fails to calculate the “Distance from current location” due to which the value shows a default “0.0 Km”.
+UI reviews reveal that users fail to recognise buttons for factors and therefore does not interact with certain features.
+UX reviews reveal that users finds the application too technical and not user friendly.
+
